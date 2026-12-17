@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow"><!-- PASSWORT-PHASE: beim Launch entfernen -->
 <meta name="theme-color" content="#6B1E2A">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="byNalie">
@@ -1332,9 +1333,62 @@
     #shopGrid .product-price { font-size: 13px; }
     #shopGrid .badge { top: 8px; left: 8px; padding: 4px 8px; font-size: 8px; }
   }
+
+  /* ════════ PASSWORT-SCHUTZ ════════ */
+  .pw-gate { position: fixed; inset: 0; z-index: 10000; background: #EDE6DA;
+    display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .pw-gate[hidden] { display: none; }
+  .pw-box { text-align: center; width: 100%; max-width: 340px; }
+  .pw-logo { font-family: 'Pinyon Script', cursive; font-size: 54px; color: var(--dark); line-height: 1; margin-bottom: 14px; }
+  .pw-sub { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mid); margin-bottom: 32px; }
+  #pwForm { display: flex; flex-direction: column; gap: 12px; }
+  #pwInput { font-size: 16px; padding: 14px 16px; border: 1px solid #C8B89A; background: #fff; text-align: center; letter-spacing: 0.08em; border-radius: 0; -webkit-appearance: none; }
+  #pwForm button { padding: 15px; background: var(--burgundy); color: #fff; border: none; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+  .pw-err { margin-top: 14px; font-size: 12px; color: var(--burgundy); }
 </style>
 </head>
 <body>
+<!-- ════════ PASSWORT-SCHUTZ (Vorab-Phase) ════════
+     Zum Launch: PASSWORD_GATE unten auf false setzen und die robots-Zeile im <head> entfernen. -->
+<div id="pwGate" class="pw-gate" hidden>
+  <div class="pw-box">
+    <div class="pw-logo">by Nalie</div>
+    <p class="pw-sub">Bald verfügbar</p>
+    <form id="pwForm" autocomplete="off">
+      <input id="pwInput" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" required>
+      <button type="submit">Eintreten</button>
+    </form>
+    <p class="pw-err" id="pwErr" hidden>Falsches Passwort</p>
+  </div>
+</div>
+<script>
+(function () {
+  var PASSWORD_GATE = true;
+  var HASH = '4438627c3d927c98d21bcb60cff116b8b3ae1c2cf48bb8bb587daec7d268ba06';
+  var KEY = 'bynalie_access_v1';
+  var gate = document.getElementById('pwGate');
+  var ok = false;
+  try { ok = localStorage.getItem(KEY) === HASH; } catch (e) {}
+  if (!PASSWORD_GATE || ok) { gate.remove(); return; }
+  gate.hidden = false;
+  document.documentElement.classList.add('scroll-lock');
+  async function sha(t) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  document.getElementById('pwForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var v = document.getElementById('pwInput').value.trim();
+    if ((await sha(v)) === HASH) {
+      try { localStorage.setItem(KEY, HASH); } catch (err) {}
+      gate.remove();
+      document.documentElement.classList.remove('scroll-lock');
+    } else {
+      document.getElementById('pwErr').hidden = false;
+    }
+  });
+})();
+</script>
 
 <!-- ANNOUNCEMENT BAR -->
 <div class="announce"><span>Kostenloser Versand in Deutschland · 3–5 Werktage</span></div>
