@@ -2,11 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#6B1E2A">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="byNalie">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>byNalie — Luxury Pieces by Eve Treis</title>
-<meta name="description" content="byNalie — limitierte Luxury Outerwear aus Berlin. The Wool Coat, The Fox Collar, The Taupe. Pieces made for women who know what they want.">
+<meta name="description" content="byNalie. Limitierte Wollmäntel aus Berlin: The Wool Coat, The Fox Collar, The Taupe. When the piece becomes the outfit.">
 <meta property="og:title" content="byNalie — Luxury Pieces by Eve Treis">
-<meta property="og:description" content="Limitierte Luxury Outerwear aus Berlin. Pieces made for women who know what they want.">
+<meta property="og:description" content="Limitierte Wollmäntel aus Berlin. When the piece becomes the outfit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bynalie.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1248,12 +1251,80 @@
     transition: color 0.2s;
   }
   .back-link:hover { color: var(--burgundy); }
+
+  /* ════════ HEADER-LEISTE ════════ */
+  .announce { background: var(--burgundy); color: rgba(255,255,255,0.92); padding: 0 12px; }
+  .announce span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ════════ MOBIL: iPhone (alle iOS) und Android ════════ */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html.scroll-lock, html.scroll-lock body { overflow: hidden; }
+  body { overflow-x: hidden; }
+  img { -webkit-user-drag: none; }
+  button, a, .product-card, .color-swatch, .size-btn { touch-action: manipulation; }
+  input, select, textarea { font-size: 16px; }
+  .cart-drawer { overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .scroll-walker { bottom: env(safe-area-inset-bottom); }
+  nav { padding-left: max(40px, env(safe-area-inset-left)); padding-right: max(40px, env(safe-area-inset-right)); }
+
+  /* Höhen: stabile Viewport-Einheit statt 100vh (Safari-Adressleiste) */
+  @supports (height: 100svh) {
+    .page { min-height: 100svh; }
+    .hero { height: calc(100svh - var(--bar-h) - var(--nav-h)); }
+    .about-layout { min-height: calc(100svh - var(--bar-h) - var(--nav-h)); }
+  }
+
+  /* Hover-Effekte nur mit Maus, damit auf Touch nichts "hängen" bleibt */
+  @media (hover: none) {
+    .product-card:hover .product-img img { transform: none; }
+    .size-btn:hover:not(:disabled):not(.active) { background: white; color: var(--dark); border-color: var(--border); }
+    .color-swatch:hover:not(.active) { outline-color: transparent; }
+    .gallery-thumb:hover:not(.active) { border-color: transparent; }
+    .btn-dark:hover { background: var(--dark); }
+    .add-to-cart:hover:not(:disabled), .checkout-btn:hover { background: var(--burgundy); }
+    .nav-links a:hover::after { width: 0; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    .announce { font-size: 9px; letter-spacing: 0.12em; }
+    .nav-burger::before { content: ''; position: absolute; inset: -12px -10px; }
+    .nav-cart { position: relative; }
+    .nav-cart::before { content: ''; position: absolute; inset: -8px; }
+    .mobile-menu { padding-left: max(24px, env(safe-area-inset-left)); max-height: calc(100dvh - var(--bar-h) - var(--nav-h)); overflow-y: auto; }
+    .mobile-menu a { min-height: 44px; display: flex; align-items: center; }
+    .color-options { gap: 16px; flex-wrap: wrap; }
+    .color-swatch { width: 36px; height: 36px; }
+    .size-options { flex-wrap: wrap; }
+    .qty-control button { width: 40px; height: 40px; }
+    .cart-close { min-width: 44px; min-height: 44px; }
+    .cart-drawer { padding: 28px 22px calc(28px + env(safe-area-inset-bottom)); }
+    .toast { white-space: normal; text-align: center; width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; }
+    .gallery-main { max-width: 100%; }
+    .gallery-thumbs { max-width: 100%; }
+    .product-gallery { padding: 0 0 16px; }
+    .product-gallery .gallery-thumbs { padding: 0 16px; }
+    .legal-wrap { word-break: break-word; overflow-wrap: anywhere; }
+    .footer-col a { min-height: 36px; display: flex; align-items: center; }
+  }
+  @supports (height: 100svh) {
+    @media (max-width: 900px) {
+      .hero { height: auto; }
+      .hero-photos { height: 64svh; }
+    }
+  }
+  @media (max-width: 380px) {
+    .announce { font-size: 8.5px; letter-spacing: 0.08em; }
+    .hero-tagline { font-size: 32px; }
+  }
 </style>
 </head>
 <body>
 
 <!-- ANNOUNCEMENT BAR -->
-<div class="announce">Kostenloser Versand ab €200 · Limitierte Stückzahlen</div>
+<div class="announce"><span>Kostenloser Versand in Deutschland · 3–5 Werktage</span></div>
 
 <!-- NAV -->
 <nav>
@@ -1288,8 +1359,7 @@
       <img data-img="hero" alt="byNalie Mantel mit Kragen und Manschetten">
     </div>
     <div class="hero-content">
-      <p class="hero-eyebrow">Berlin · Limited Pieces</p>
-      <p class="hero-tagline">Pieces made for women who know what they want.</p>
+      <p class="hero-tagline">When the piece becomes the outfit.</p>
       <a href="#" onclick="return showPage('shop')" class="btn btn-dark">Kollektion entdecken</a>
     </div>
   </div>
@@ -1404,7 +1474,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">Kann ich umtauschen oder zurückschicken?</button>
-      <div class="faq-a">Ja, innerhalb von 14 Tagen in ungetragenem Zustand mit allen Etiketten. Kontakt über Instagram DM oder contact@bynalie.com. Die Rücksendekosten trägt der Käufer.</div>
+      <div class="faq-a">Ja, du kannst innerhalb von 14 Tagen nach Erhalt widerrufen. Schreib uns einfach an contact@bynalie.com. Die Rücksendekosten trägst du. Anprobieren ist natürlich erlaubt. Wurde der Mantel getragen oder hat Gebrauchsspuren, ziehen wir den Wertverlust von der Erstattung ab. Alle Details stehen in der Widerrufsbelehrung.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">Wie lange dauert der Versand?</button>
@@ -1430,15 +1500,25 @@
   <div class="legal-wrap">
     <h1 class="serif">Impressum</h1>
     <p>Angaben gemäß § 5 DDG</p>
-    <p>[VOR- UND NACHNAME]<br>byNalie<br>[STRASSE HAUSNUMMER]<br>[PLZ] Berlin<br>Deutschland</p>
+    <p>Eve Treis<br>byNalie<br>Margaretenstraße 4b<br>12203 Berlin<br>Deutschland</p>
     <h2>Kontakt</h2>
-    <p>E-Mail: contact@bynalie.com<br>Telefon: [TELEFONNUMMER]<br>Instagram: @bynalie_</p>
+    <p>E-Mail: contact@bynalie.com<br>Instagram: @bynalie_</p>
     <h2>Umsatzsteuer</h2>
     <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
     <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-    <p>[VOR- UND NACHNAME], Anschrift wie oben</p>
+    <p>Eve Treis, Anschrift wie oben</p>
+    <h2>Rückgabe und Widerruf</h2>
+    <p>Informationen zu Ihrem Widerrufsrecht, zur Rücksendung und zum Wertersatz bei getragener Ware finden Sie in unserer <a onclick="showPage('widerruf')" style="text-decoration:underline;cursor:pointer">Widerrufsbelehrung</a>.</p>
     <h2>Verbraucherstreitbeilegung</h2>
     <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h2>Haftung für Inhalte</h2>
+    <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.</p>
+    <h2>Haftung für Links</h2>
+    <p>Diese Website enthält Links zu externen Websites Dritter (zum Beispiel Instagram), auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte übernehmen wir keine Gewähr. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
+    <h2>Urheberrecht</h2>
+    <p>Alle Inhalte dieser Website, insbesondere Fotos, Texte und Gestaltung, unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der vorherigen schriftlichen Zustimmung von Eve Treis.</p>
+    <h2>Farbdarstellung</h2>
+    <p>Farben können je nach Bildschirm und Lichtverhältnissen leicht vom Original abweichen. Geringe Abweichungen in Farbe und Struktur, insbesondere bei Naturmaterialien wie Wolle und Fell, sind kein Mangel.</p>
   </div>
 </div>
 
@@ -1447,7 +1527,7 @@
   <div class="legal-wrap">
     <h1 class="serif">Allgemeine Geschäftsbedingungen</h1>
     <h2>§ 1 Geltungsbereich</h2>
-    <p>Diese AGB gelten für alle Bestellungen über den Online-Shop bynalie.com von Eve Treis (byNalie), [Adresse].</p>
+    <p>Diese AGB gelten für alle Bestellungen über den Online-Shop bynalie.com von Eve Treis, Margaretenstraße 4b, 12203 Berlin (im Folgenden „wir“). Die AGB gelten gegenüber Verbrauchern und Unternehmern.</p>
     <h2>§ 2 Vertragsschluss</h2>
     <p>Die Präsentation der Produkte im Shop stellt kein rechtlich bindendes Angebot dar. Der Vertrag kommt zustande, wenn wir Ihre Bestellung per E-Mail bestätigen.</p>
     <h2>§ 3 Preise und Zahlung</h2>
@@ -1459,15 +1539,17 @@
       <li>Restliches EU: €18,90 pauschal, 5–8 Werktage</li>
     </ul>
     <h2>§ 5 Widerrufsrecht</h2>
-    <p>Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Frist beginnt mit Erhalt der Ware. Rücksendung nur in ungetragenem, originalverpacktem Zustand. Kontakt für Widerruf: contact@bynalie.com oder Instagram DM @bynalie_</p>
+    <p>Verbrauchern steht ein gesetzliches Widerrufsrecht von 14 Tagen zu. Die Einzelheiten, einschließlich der Regelungen zu Rücksendekosten und Wertersatz, ergeben sich aus unserer <a onclick="showPage('widerruf')" style="text-decoration:underline;cursor:pointer">Widerrufsbelehrung</a>.</p>
     <h2>§ 6 Produktkennzeichnung Echtfell</h2>
     <p>Produkte mit Echtfellbestandteilen sind gemäß EU-Verordnung Nr. 1007/2011 gekennzeichnet. Tierart, Herkunft und Behandlung sind in der jeweiligen Produktbeschreibung und auf dem Produktetikett angegeben.</p>
     <h2>§ 7 Eigentumsvorbehalt</h2>
     <p>Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum.</p>
     <h2>§ 8 Gewährleistung</h2>
-    <p>Es gelten die gesetzlichen Gewährleistungsrechte. Für Pelzpflegeschäden durch unsachgemäße Pflege übernehmen wir keine Haftung.</p>
-    <h2>§ 9 Schlussbestimmungen</h2>
-    <p>Es gilt deutsches Recht. Gerichtsstand ist [Stadt Eve's Wohnsitz].</p>
+    <p>Es gelten die gesetzlichen Mängelrechte. Natürliche Abweichungen in Farbe, Struktur und Haarlänge bei Wolle und Fell sind materialtypisch und stellen keinen Mangel dar. Schäden, die durch unsachgemäße Pflege, Reinigung oder Lagerung entstehen, sind von der Gewährleistung ausgeschlossen. Bitte beachten Sie die Pflegehinweise (nur chemische Reinigung).</p>
+    <h2>§ 9 Haftung</h2>
+    <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen, ist unsere Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen. Diese Beschränkungen gelten auch zugunsten unserer Erfüllungsgehilfen.</p>
+    <h2>§ 10 Schlussbestimmungen</h2>
+    <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Bei Verbrauchern gilt diese Rechtswahl nur insoweit, als nicht der Schutz durch zwingende Bestimmungen des Rechts des Staates, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat, entzogen wird. Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
   </div>
 </div>
 
@@ -1476,7 +1558,7 @@
   <div class="legal-wrap">
     <h1 class="serif">Datenschutzerklärung</h1>
     <h2>1. Verantwortlicher</h2>
-    <p>Eve Treis (byNalie), [Adresse], contact@bynalie.com</p>
+    <p>Eve Treis, Margaretenstraße 4b, 12203 Berlin<br>E-Mail: contact@bynalie.com</p>
     <h2>2. Datenerfassung im Shop</h2>
     <p>Bei einer Bestellung erfassen wir: Name, Lieferadresse, E-Mail, Zahlungsdaten. Diese Daten werden ausschließlich zur Auftragsabwicklung verwendet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p>
     <h2>3. Shopify</h2>
@@ -1499,25 +1581,31 @@
 <!-- ==================== WIDERRUF ==================== -->
 <div id="page-widerruf" class="page">
   <div class="legal-wrap">
-    <h1 class="serif">Widerrufsbelehrung &amp; Rückgabe</h1>
+    <h1 class="serif">Widerrufsbelehrung</h1>
     <h2>Widerrufsrecht</h2>
-    <p>Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag, an dem Sie die Waren in Besitz genommen haben.</p>
-    <h2>Widerruf einreichen</h2>
-    <p>Per E-Mail: contact@bynalie.com<br>Per Instagram DM: @bynalie_</p>
-    <h2>Bedingungen für Rücksendung</h2>
-    <ul>
-      <li>Ungenutzter, ungetragener Zustand</li>
-      <li>Originalzustand mit allen Etiketten</li>
-      <li>Innerhalb von 14 Tagen nach Widerrufserklärung zurücksenden</li>
-      <li>Rücksendekosten trägt der Käufer</li>
-    </ul>
-    <h2>Kein Widerrufsrecht bei</h2>
-    <ul>
-      <li>Getragener oder nach Kundenwunsch angepasster Ware</li>
-      <li>Beschädigter Ware durch unsachgemäße Behandlung</li>
-    </ul>
-    <h2>Rückerstattung</h2>
-    <p>Nach Eingang und Prüfung der Rücksendung erstatten wir den Kaufpreis innerhalb von 14 Tagen auf den ursprünglichen Zahlungsweg.</p>
+    <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+    <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen haben bzw. hat. Bei mehreren Waren im Rahmen einer einheitlichen Bestellung, die getrennt geliefert werden, beginnt die Frist mit Erhalt der letzten Ware.</p>
+    <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Eve Treis, byNalie, Margaretenstraße 4b, 12203 Berlin, E-Mail: contact@bynalie.com) mittels einer eindeutigen Erklärung (zum Beispiel ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das unten stehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+    <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+    <h2>Folgen des Widerrufs</h2>
+    <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart. In keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+    <p>Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist.</p>
+    <p>Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.</p>
+    <p><strong>Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.</strong></p>
+    <p><strong>Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</strong></p>
+    <h2>Was das für getragene Ware bedeutet</h2>
+    <p>Sie dürfen den Mantel so prüfen und anprobieren, wie Sie es auch in einem Geschäft tun würden. Wurde der Mantel darüber hinaus benutzt, zum Beispiel draußen getragen, oder weist er Gebrauchsspuren, Gerüche, Make-up, Parfüm oder Verschmutzungen auf oder wurden Etiketten entfernt, verrechnen wir den dadurch entstandenen Wertverlust mit Ihrer Erstattung. Ist der Mantel dadurch nicht mehr als neu verkäuflich, kann der Wertersatz bis zur Höhe des vollen Kaufpreises reichen.</p>
+    <p>Bitte senden Sie die Ware möglichst mit allen Etiketten, in der Originalverpackung und ausreichend frankiert zurück. Dies ist keine Voraussetzung für die Ausübung des Widerrufsrechts.</p>
+    <h2>Muster-Widerrufsformular</h2>
+    <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+    <p>An Eve Treis, byNalie, Margaretenstraße 4b, 12203 Berlin, E-Mail: contact@bynalie.com</p>
+    <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br><br>
+    Bestellt am (*) / erhalten am (*)<br>
+    Name des/der Verbraucher(s)<br>
+    Anschrift des/der Verbraucher(s)<br>
+    Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>
+    Datum<br><br>
+    (*) Unzutreffendes streichen.</p>
   </div>
 </div>
 
@@ -1525,7 +1613,7 @@
 <footer>
   <div>
     <div class="footer-logo script">by Nalie</div>
-    <p class="footer-tagline">Pieces made for women<br>who know what they want.<br><br>Berlin · Limited</p>
+    <p class="footer-tagline">When the piece<br>becomes the outfit.</p>
   </div>
   <div class="footer-col">
     <h4>Shop</h4>
@@ -1837,13 +1925,20 @@ window.addEventListener('popstate', e => {
   routeFromLocation(e.state && e.state.scrollY);
 });
 
+function syncScrollLock() {
+  const locked = document.getElementById('cartDrawer').classList.contains('open') ||
+                 document.getElementById('mobileMenu').classList.contains('open');
+  document.documentElement.classList.toggle('scroll-lock', locked);
+}
 function toggleMenu() {
   document.getElementById('navBurger').classList.toggle('open');
   document.getElementById('mobileMenu').classList.toggle('open');
+  syncScrollLock();
 }
 function closeMenu() {
   document.getElementById('navBurger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  syncScrollLock();
 }
 
 /* ════════ PRODUKT-GRIDS (Home, Shop, Footer) ════════ */
@@ -1968,7 +2063,9 @@ function renderSizeButtons() {
   });
 }
 
+let galleryIdx = 0;
 function renderGallery(viewIdx) {
+  galleryIdx = viewIdx;
   const p = PRODUCTS[currentProduct];
   const views = p.views || ['Frontal'];
   const colorPart = p.colors ? ' · ' + selColor : '';
@@ -2060,7 +2157,7 @@ function addToCart() {
 
   renderCart();
   updateAvailability();
-  showToast('In den Warenkorb hinzugefügt');
+  // Kein Toast: der Warenkorb öffnet sich direkt (Toast würde am Handy den Kasse-Button verdecken)
   pulseCartCount();
   setTimeout(() => {
     if (!document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
@@ -2196,6 +2293,7 @@ function renderCart() {
 function toggleCart() {
   document.getElementById('cartOverlay').classList.toggle('open');
   document.getElementById('cartDrawer').classList.toggle('open');
+  syncScrollLock();
 }
 
 function pulseCartCount() {
@@ -2437,8 +2535,25 @@ function initWalker() {
   frame();
 }
 
+/* ════════ WISCHEN IN DER GALERIE (Handy) ════════ */
+(function () {
+  const el = document.getElementById('pGalleryMain');
+  if (!el) return;
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    const n = (PRODUCTS[currentProduct]?.views || []).length;
+    if (n < 2) return;
+    renderGallery((galleryIdx + (dx < 0 ? 1 : -1) + n) % n);
+  }, { passive: true });
+})();
+
 /* ════════ INIT ════════ */
-document.querySelectorAll('img[data-img]').forEach(el => { el.src = IMGS[el.dataset.img] || ''; });
+document.querySelectorAll('img[data-img]').forEach(el => { el.decoding = 'async'; el.src = IMGS[el.dataset.img] || ''; });
 renderGrids();
 loadCart();
 renderCart();
