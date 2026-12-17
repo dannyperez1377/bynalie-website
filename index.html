@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow"><!-- PASSWORT-PHASE: beim Launch entfernen -->
 <meta name="theme-color" content="#6B1E2A">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="byNalie">
@@ -1333,6 +1334,18 @@
     #shopGrid .badge { top: 8px; left: 8px; padding: 4px 8px; font-size: 8px; }
   }
 
+  /* ════════ PASSWORT-SCHUTZ ════════ */
+  .pw-gate { position: fixed; inset: 0; z-index: 10000; background: #EDE6DA;
+    display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .pw-gate[hidden] { display: none; }
+  .pw-box { text-align: center; width: 100%; max-width: 340px; }
+  .pw-logo { font-family: 'Pinyon Script', cursive; font-size: 54px; color: var(--dark); line-height: 1; margin-bottom: 14px; }
+  .pw-sub { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mid); margin-bottom: 32px; }
+  #pwForm { display: flex; flex-direction: column; gap: 12px; }
+  #pwInput { font-size: 16px; padding: 14px 16px; border: 1px solid #C8B89A; background: #fff; text-align: center; letter-spacing: 0.08em; border-radius: 0; -webkit-appearance: none; }
+  #pwForm button { padding: 15px; background: var(--burgundy); color: #fff; border: none; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+  .pw-err { margin-top: 14px; font-size: 12px; color: var(--burgundy); }
+
   /* ════════ FARBEN UNTER DEN KOLLEKTIONS-BILDERN ════════ */
   .card-colors { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; flex-wrap: wrap; }
   .card-swatches { display: flex; gap: 8px; }
@@ -1341,9 +1354,100 @@
   .card-swatch::before { content: ''; position: absolute; inset: -8px; }
   .card-color-names { font-size: 11px; letter-spacing: 0.08em; color: var(--mid); }
   @media (hover: hover) { .card-swatch:hover { outline: 1px solid var(--burgundy); outline-offset: 2px; } }
+
+  /* ════════ HERO-BILD KLICKBAR → THE TAUPE ════════ */
+  .hero-link { cursor: pointer; overflow: hidden; text-decoration: none; }
+  .hero-link img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hero-tag { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+    background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    padding: 12px 20px 12px 16px; color: var(--dark); box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    transition: background 0.3s, color 0.3s; }
+  .hero-tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--burgundy); position: relative; flex-shrink: 0; }
+  .hero-tag-dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--burgundy);
+    animation: heroPulse 2s ease-out infinite; }
+  @keyframes heroPulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+  .hero-tag-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; display: flex; align-items: baseline; gap: 12px; }
+  .hero-tag-text em { font-family: 'Jost', sans-serif; font-style: normal; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--burgundy); }
+  @media (hover: hover) {
+    .hero-link:hover img { transform: scale(1.03); }
+    .hero-link:hover .hero-tag { background: var(--burgundy); color: #fff; }
+    .hero-link:hover .hero-tag-text em { color: #fff; }
+    .hero-link:hover .hero-tag-dot { background: #fff; }
+  }
+  @media (max-width: 900px) { .hero-tag { bottom: 16px; padding: 10px 16px 10px 14px; } .hero-tag-text { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .hero-tag-dot::after { animation: none; } }
+  /* Hero-Platzhalter-Stil darf das Schild nicht überschreiben */
+  .hero-photos .hero-tag span { text-transform: none; letter-spacing: 0.02em; line-height: 1.2; text-align: left; }
+  .hero-photos .hero-tag .hero-tag-text { color: var(--dark); font-style: normal; font-size: 18px; }
+  .hero-photos .hero-tag .hero-tag-text em { color: var(--burgundy); letter-spacing: 0.18em; text-transform: uppercase; }
+  @media (hover: hover) {
+    .hero-link:hover .hero-tag .hero-tag-text, .hero-link:hover .hero-tag .hero-tag-text em { color: #fff; }
+  }
+  @media (max-width: 900px) { .hero-photos .hero-tag .hero-tag-text { font-size: 16px; } }
+
+  /* ════════ HERO-SCHILD: schlicht, redaktionell ════════ */
+  .hero-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
+    background: linear-gradient(to top, rgba(20,14,10,0.45), rgba(20,14,10,0)); pointer-events: none; }
+  .hero-photos .hero-tag { left: 32px; right: auto; bottom: 28px; transform: none; background: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 0; z-index: 2; }
+  .hero-photos .hero-tag .hero-tag-text { color: #fff; font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 26px; font-weight: 300; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hero-photos .hero-tag .hero-tag-text em { color: #fff; font-family: 'Jost', sans-serif; font-style: normal;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255,255,255,0.7); }
+  @media (hover: hover) {
+    .hero-link:hover .hero-tag { background: none; }
+    .hero-link:hover .hero-tag .hero-tag-text em { border-bottom-color: #fff; }
+  }
+  @media (max-width: 900px) {
+    .hero-photos .hero-tag { left: 20px; bottom: 18px; }
+    .hero-photos .hero-tag .hero-tag-text { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
+<!-- ════════ PASSWORT-SCHUTZ (Vorab-Phase) ════════
+     Zum Launch: PASSWORD_GATE unten auf false setzen und die robots-Zeile im <head> entfernen. -->
+<div id="pwGate" class="pw-gate" hidden>
+  <div class="pw-box">
+    <div class="pw-logo">by Nalie</div>
+    <p class="pw-sub">Bald verfügbar</p>
+    <form id="pwForm" autocomplete="off">
+      <input id="pwInput" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" required>
+      <button type="submit">Eintreten</button>
+    </form>
+    <p class="pw-err" id="pwErr" hidden>Falsches Passwort</p>
+  </div>
+</div>
+<script>
+(function () {
+  var PASSWORD_GATE = true;
+  var HASH = '4438627c3d927c98d21bcb60cff116b8b3ae1c2cf48bb8bb587daec7d268ba06';
+  var KEY = 'bynalie_access_v1';
+  var gate = document.getElementById('pwGate');
+  var ok = false;
+  try { ok = localStorage.getItem(KEY) === HASH; } catch (e) {}
+  if (!PASSWORD_GATE || ok) { gate.remove(); return; }
+  gate.hidden = false;
+  document.documentElement.classList.add('scroll-lock');
+  async function sha(t) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  document.getElementById('pwForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var v = document.getElementById('pwInput').value.trim();
+    if ((await sha(v)) === HASH) {
+      try { localStorage.setItem(KEY, HASH); } catch (err) {}
+      gate.remove();
+      document.documentElement.classList.remove('scroll-lock');
+    } else {
+      document.getElementById('pwErr').hidden = false;
+    }
+  });
+})();
+</script>
 
 <!-- ANNOUNCEMENT BAR -->
 <div class="announce"><span>Kostenloser Versand in Deutschland · 3–5 Werktage</span></div>
@@ -1377,9 +1481,10 @@
 <!-- ==================== HOME ==================== -->
 <div id="page-home" class="page active">
   <div class="hero">
-    <div class="hero-img-placeholder hero-photos">
-      <img data-img="hero" alt="byNalie Mantel mit Kragen und Manschetten">
-    </div>
+    <a class="hero-img-placeholder hero-photos hero-link" href="#produkt/taupe" onclick="return openProduct('taupe'), false" aria-label="The Taupe ansehen">
+      <img data-img="hero" alt="Eve trägt The Taupe">
+      <span class="hero-tag"><span class="hero-tag-text">The Taupe<em>Zum Produkt</em></span></span>
+    </a>
     <div class="hero-content">
       <p class="hero-tagline">When the piece becomes the outfit.</p>
       <a href="#" onclick="return showPage('shop')" class="btn btn-dark">Kollektion entdecken</a>
