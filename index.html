@@ -1319,6 +1319,19 @@
     .announce { font-size: 8.5px; letter-spacing: 0.08em; }
     .hero-tagline { font-size: 32px; }
   }
+
+  /* ════════ SHOP: alle Farben als Karten ════════ */
+  #shopGrid { grid-template-columns: repeat(3, 1fr); gap: 32px 24px; max-width: 1280px; }
+  #shopGrid .product-name { font-size: 22px; }
+  @media (max-width: 1100px) { #shopGrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) {
+    #shopGrid { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
+    #shopGrid .product-img { margin-bottom: 12px; }
+    #shopGrid .product-name { font-size: 17px; }
+    #shopGrid .product-sub { font-size: 11px; }
+    #shopGrid .product-price { font-size: 13px; }
+    #shopGrid .badge { top: 8px; left: 8px; padding: 4px 8px; font-size: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1911,9 +1924,9 @@ function goBack() {
 
 function routeFromLocation(scrollY) {
   const h = decodeURIComponent(location.hash.replace(/^#/, ''));
-  const m = h.match(/^produkt\/(.+)$/);
+  const m = h.match(/^produkt\/([^/]+)(?:\/(.+))?$/);
   if (m && PRODUCTS[m[1]]) {
-    openProduct(m[1], false);
+    openProduct(m[1], false, m[2] || null);
   } else if (h && document.getElementById('page-' + h) && h !== 'product') {
     renderPage(h);
   } else {
@@ -1968,28 +1981,50 @@ function productCard(pid) {
     </div>`;
 }
 
+// Shop: jede Farbe als eigene Karte (Farben bleiben auf der Produktseite wechselbar)
+function colorCard(pid, color) {
+  const p = PRODUCTS[pid];
+  const c = p.colors[color];
+  const total = Object.values(c.stock).reduce((a, b) => a + b, 0);
+  const badge = total > 0 ? '' : '<div class="badge badge-soon">Ausverkauft</div>';
+  const src = imgSrc(pid, color);
+  const colorJs = color.replace(/'/g, "\\'");
+  return `
+    <div class="product-card" onclick="openProduct('${pid}', true, '${colorJs}')">
+      <div class="product-img">
+        ${src ? `<img src="${src}" alt="${p.title} in ${color}" loading="lazy">`
+              : `<div class="product-img-placeholder">${p.title}<br>${color}</div>`}
+        ${badge}
+      </div>
+      <div class="product-name serif">${p.title}</div>
+      <div class="product-sub">${color}</div>
+      <div class="product-price" data-price="${pid}">${formatEUR(p.price)}</div>
+    </div>`;
+}
 function renderGrids() {
   const html = ORDER.map(productCard).join('');
   document.getElementById('homeGrid').innerHTML = html;
-  document.getElementById('shopGrid').innerHTML = html;
+  document.getElementById('shopGrid').innerHTML = ORDER.flatMap(pid =>
+    PRODUCTS[pid].colors ? Object.keys(PRODUCTS[pid].colors).map(c => colorCard(pid, c)) : [productCard(pid)]
+  ).join('');
   document.getElementById('footerShop').innerHTML =
     ORDER.map(pid => `<a onclick="openProduct('${pid}')">${PRODUCTS[pid].title}</a>`).join('');
 }
 
 /* ════════ PRODUKTSEITE ════════ */
-function openProduct(pid, push = true) {
+function openProduct(pid, push = true, color = null) {
   currentProduct = pid;
   const p = PRODUCTS[pid];
   if (p.colors) {
-    // Erste Farbe mit Bestand vorauswählen, sonst erste Farbe
-    selColor = Object.keys(p.colors).find(c =>
-      Object.values(p.colors[c].stock).some(v => v > 0)) || Object.keys(p.colors)[0];
+    // Gewählte Farbe aus dem Shop, sonst erste Farbe mit Bestand, sonst erste Farbe
+    selColor = (color && p.colors[color]) ? color : (Object.keys(p.colors).find(c =>
+      Object.values(p.colors[c].stock).some(v => v > 0)) || Object.keys(p.colors)[0]);
     selSize = p.sizes.find(s => stockOf(pid, selColor, s) > 0) || p.sizes[0];
   }
   renderProductPage();
   renderPage('product');
   if (push) {
-    pushRoute({ page: 'product', pid }, 'produkt/' + pid);
+    pushRoute({ page: 'product', pid }, 'produkt/' + pid + (color && p.colors && p.colors[color] ? '/' + encodeURIComponent(color) : ''));
     window.scrollTo(0, 0);
   }
 }
